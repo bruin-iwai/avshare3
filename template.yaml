@@ -18,13 +18,13 @@ Resources:
   MyFunctionDependenciesLayer:
     Type: AWS::Serverless::LayerVersion
     Metadata:
-      BuildMethod: nodejs24.x
+      BuildMethod: nodejs26.x
     Properties:
       LayerName: avshare3-api-dependencies-layer
       Description: Layer for MyFunction dependencies
       ContentUri: packages/api/layers/deps
       CompatibleRuntimes:
-        - nodejs24.x
+        - nodejs26.x
   MyFunction:
     Type: AWS::Serverless::Function
     Metadata:
@@ -46,11 +46,11 @@ Resources:
           - .js=.mjs
         Target: es2022
     Properties:
-      Runtime: nodejs24.x
+      Runtime: nodejs26.x
       CodeUri: packages/api
       Handler: run.sh
       Layers:
-        - !Sub arn:aws:lambda:${AWS::Region}:753240598075:layer:LambdaAdapterLayerX86:28
+        - !Sub arn:aws:lambda:${AWS::Region}:753240598075:layer:LambdaAdapterLayerX86:30
         - !Ref MyFunctionDependenciesLayer
       Environment:
         Variables:
