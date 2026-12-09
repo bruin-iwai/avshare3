@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.20
-FROM node:26.13-slim
+FROM node:26.14-slim
 RUN apt-get -y update \
   && apt-get -y upgrade \
   # && apt-get --no-install-recommends -y install \
